@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+    <header id="header" class="app-header bg-white shadow-sm">
+        <div class="app-container py-3 py-md-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <!-- Brand -->
+                <div class="d-flex align-items-center gap-3">
+                    <div class="brand-icon-box rounded-circle d-flex align-items-center justify-content-center shadow-lg">
+                        <i class="fa-solid fa-utensils text-white fs-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="brand-title fw-bold text-gray-900 mb-0">What's For Dinner</h1>
+                        <p class="brand-subtitle text-gray-500 mb-0">Your daily meal inspiration</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="d-none d-md-flex align-items-center gap-4">
+                    <button type="button" id="nav-saved-btn" class="header-icon-btn position-relative" title="Saved Recipes" aria-label="Saved Recipes">
+                        <i class="fa-solid fa-bookmark fs-5"></i>
+                        <span id="saved-count-badge" class="saved-badge d-none">0</span>
+                    </button>
+                    <button type="button" id="nav-recent-btn" class="header-icon-btn" title="Recent Recipes" aria-label="Recent Recipes">
+                        <i class="fa-solid fa-clock-rotate-left fs-5"></i>
+                    </button>
+                    <button type="button" id="nav-settings-btn" class="header-icon-btn" title="Preferences" aria-label="Preferences">
+                        <i class="fa-solid fa-gear fs-5"></i>
+                    </button>
+                    <img
+                        id="header-avatar"
+                        src="img/avatar-4.jpg"
+                        alt="Profile"
+                        class="profile-avatar rounded-circle"
+                    >
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="mobile-menu-btn" class="d-md-none header-icon-btn" aria-label="Toggle Menu" aria-expanded="false">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars fs-4"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="d-none d-md-none mobile-menu-drawer mt-3 pt-3 pb-2">
+                <div class="d-flex flex-column gap-3">
+                    <button type="button" id="mobile-saved-btn" class="mobile-nav-item d-flex align-items-center">
+                        <i class="fa-solid fa-bookmark fs-5 me-3"></i>
+                        <span>Saved Recipes</span>
+                    </button>
+                    <button type="button" id="mobile-recent-btn" class="mobile-nav-item d-flex align-items-center">
+                        <i class="fa-solid fa-clock-rotate-left fs-5 me-3"></i>
+                        <span>Recent</span>
+                    </button>
+                    <button type="button" id="mobile-settings-btn" class="mobile-nav-item d-flex align-items-center">
+                        <i class="fa-solid fa-gear fs-5 me-3"></i>
+                        <span>Settings</span>
+                    </button>
+                    <div class="mobile-nav-item d-flex align-items-center">
+                        <img
+                            id="mobile-avatar"
+                            src="img/avatar-4.jpg"
+                            alt="Profile"
+                            class="profile-avatar-sm rounded-circle me-3"
+                        >
+                        <span>Profile</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="app-container py-4 py-md-5">
+        <section id="recipe-display-section" class="recipe-card bg-white shadow-xl overflow-hidden mb-4">
+            <div class="recipe-grid">
+                <!-- Left Image & Quick Stats Column -->
+                <div class="recipe-image-col position-relative overflow-hidden">
+                    <img
+                        id="recipe-image"
+                        class="w-100 h-100 object-fit-cover"
+                        src="img/avatar-4.jpg"
+                        alt="Mediterranean Quinoa Bowl"
+                    >
+
+                    <!-- Rating Pill -->
+                    <div class="rating-pill bg-white rounded-pill shadow-lg">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <span class="fw-semibold text-gray-900 rating-avg" id="rating-average">4.5</span>
+                            <span class="text-gray-500 rating-qty" id="rating-quantity">(156 reviews)</span>
+                        </div>
+                    </div>
+
+                    <!-- Time & Servings Floating Card -->
+                    <div class="stats-overlay shadow-lg">
+                        <div class="stats-grid text-center">
+                            <div>
+                                <i class="fa-solid fa-clock text-orange-500 stats-icon mb-1 mb-md-2 d-block mx-auto"></i>
+                                <p class="stats-label text-gray-500 mb-0">Prep Time</p>
+                                <p class="stats-value fw-bold text-gray-900 mb-0" id="prep-time-display">20 min</p>
+                            </div>
+                            <div>
+                                <i class="fa-solid fa-fire-burner text-red-500 stats-icon mb-1 mb-md-2 d-block mx-auto"></i>
+                                <p class="stats-label text-gray-500 mb-0">Cook Time</p>
+                                <p class="stats-value fw-bold text-gray-900 mb-0" id="cook-time-display">35 min</p>
+                            </div>
+                            <div>
+                                <i class="fa-solid fa-users text-blue-500 stats-icon mb-1 mb-md-2 d-block mx-auto"></i>
+                                <p class="stats-label text-gray-500 mb-0">Servings</p>
+                                <p class="stats-value fw-bold text-gray-900 mb-0" id="servings-display">2 people</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Recipe Details Column -->
+                <div class="recipe-details-col">
+                    <div class="d-flex flex-column flex-md-row gap-3 align-items-start justify-content-between mb-4">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="badge-pill badge-easy" id="difficulty-badge">Easy</span>
+                                <span class="badge-pill badge-category" id="category-badge">Mediterranean</span>
+                            </div>
+                            <h3 class="recipe-title fw-bold text-gray-900 mb-2" id="recipe-name">Mediterranean Quinoa Bowl</h3>
+                            <p class="recipe-desc text-gray-600 mb-0" id="recipe-description">Healthy bowl with quinoa, vegetables, and tahini dressing</p>
+                        </div>
+
+                        <div class="recipe-actions align-self-end align-self-md-center d-flex gap-2">
+                            <button type="button" id="bookmark-recipe-btn" class="action-square-btn" title="Save Recipe" aria-label="Save Recipe">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button>
+                            <button type="button" id="share-recipe-btn" class="action-square-btn" title="Share Recipe" aria-label="Share Recipe">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Extended Preparation Time Warning -->
+                    <div id="time-warning" class="time-warning-box mb-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-triangle-exclamation text-red-500 fs-5 me-3 flex-shrink-0"></i>
+                            <div>
+                                <p class="fw-semibold text-red-800 warning-title mb-0">Extended Preparation Time</p>
+                                <p class="text-red-600 warning-text mb-0">
+                                    This recipe requires more than 45 minutes to prepare. Plan accordingly!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs Navigation -->
+                    <div class="tabs-wrapper mb-4">
+                        <div class="tabs-grid">
+                            <button type="button" class="tab-button active" data-tab="ingredients">
+                                <i class="fa-solid fa-list-check me-1 me-md-2 flex-shrink-0"></i>
+                                <span class="text-truncate">Ingredients</span>
+                            </button>
+                            <button type="button" class="tab-button" data-tab="instructions">
+                                <i class="fa-solid fa-book-open me-1 me-md-2 flex-shrink-0"></i>
+                                <span class="text-truncate">Instructions</span>
+                            </button>
+                            <button type="button" class="tab-button" data-tab="nutrition">
+                                <i class="fa-solid fa-chart-pie me-1 me-md-2 flex-shrink-0"></i>
+                                <span class="text-truncate">Nutrition</span>
+                            </button>
+                            <button type="button" class="tab-button" data-tab="tips">
+                                <i class="fa-solid fa-lightbulb me-1 me-md-2 flex-shrink-0"></i>
+                                <span class="text-truncate">Chef's Tips</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content Panels -->
+                    <div id="ingredients-tab" class="tab-content">
+                        <div class="ingredients-box">
+                            <ul class="list-unstyled mb-0 d-flex flex-column gap-3" id="ingredients-list"></ul>
+                        </div>
+                    </div>
+
+                    <div id="instructions-tab" class="tab-content d-none">
+                        <div class="d-flex flex-column gap-4" id="instructions-list"></div>
+                    </div>
+
+                    <div id="nutrition-tab" class="tab-content d-none">
+                        <div class="nutrition-grid">
+                            <div class="nutrition-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="nutrition-icon-box bg-orange-100 text-orange-600 me-3">
+                                        <i class="fa-solid fa-fire"></i>
+                                    </div>
+                                    <span class="nutrition-label">Calories</span>
+                                </div>
+                                <span class="nutrition-value" id="calories-value">480 kcal</span>
+                            </div>
+
+                            <div class="nutrition-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="nutrition-icon-box bg-blue-100 text-blue-600 me-3">
+                                        <i class="fa-solid fa-dumbbell"></i>
+                                    </div>
+                                    <span class="nutrition-label">Protein</span>
+                                </div>
+                                <span class="nutrition-value" id="protein-value">18g</span>
+                            </div>
+
+                            <div class="nutrition-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="nutrition-icon-box bg-yellow-100 text-yellow-600 me-3">
+                                        <i class="fa-solid fa-wheat-awn"></i>
+                                    </div>
+                                    <span class="nutrition-label">Carbohydrates</span>
+                                </div>
+                                <span class="nutrition-value" id="carbs-value">58g</span>
+                            </div>
+
+                            <div class="nutrition-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="nutrition-icon-box bg-red-100 text-red-600 me-3">
+                                        <i class="fa-solid fa-droplet"></i>
+                                    </div>
+                                    <span class="nutrition-label">Fat</span>
+                                </div>
+                                <span class="nutrition-value" id="fat-value">20g</span>
+                            </div>
+
+                            <div class="nutrition-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="nutrition-icon-box bg-green-100 text-green-600 me-3">
+                                        <i class="fa-solid fa-seedling"></i>
+                                    </div>
+                                    <span class="nutrition-label">Fiber</span>
+                                </div>
+                                <span class="nutrition-value" id="fiber-value">10g</span>
+                            </div>
+
+                            <div class="nutrition-card">
+                                <div class="d-flex align-items-center">
+                                    <div class="nutrition-icon-box bg-pink-100 text-pink-600 me-3">
+                                        <i class="fa-solid fa-cube"></i>
+                                    </div>
+                                    <span class="nutrition-label">Sodium</span>
+                                </div>
+                                <span class="nutrition-value" id="sodium-value">540mg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tips-tab" class="tab-content d-none">
+                        <div class="d-flex flex-column gap-3" id="tips-list"></div>
+                    </div>
+
+                    <!-- Bottom CTA -->
+                    <div class="cta-footer mt-4 pt-4 d-flex align-items-center gap-3">
+                        <button type="button" id="try-another-btn" class="try-another-btn fw-semibold shadow-lg">
+                            <i class="fa-solid fa-rotate me-2"></i>Try Another Recipe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Saved / Recent Modal -->
+    <div class="modal fade" id="recipesListModal" tabindex="-1" aria-labelledby="recipesListModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-bottom border-orange-100">
+                    <h5 class="modal-title fw-bold text-gray-900" id="recipesListModalLabel">Saved Recipes</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="recipesListModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings / Filter Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-bottom border-orange-100">
+                    <h5 class="modal-title fw-bold text-gray-900" id="settingsModalLabel">Meal Preferences</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="filter-category" class="form-label fw-semibold text-gray-700">Cuisine / Category</label>
+                        <select id="filter-category" class="form-select">
+                            <option value="all">All Cuisines</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="filter-difficulty" class="form-label fw-semibold text-gray-700">Difficulty</label>
+                        <select id="filter-difficulty" class="form-select">
+                            <option value="all">Any Difficulty</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="filter-quick-only">
+                        <label class="form-check-label text-gray-700" for="filter-quick-only">
+                            Quick meals only (45 min or less)
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" id="reset-filters-btn" class="btn btn-light">Reset</button>
+                    <button type="button" id="apply-filters-btn" class="btn text-white try-another-btn py-2 px-4" data-bs-dismiss="modal">Apply &amp; Roll</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="appToastMessage">Action completed</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/all.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
